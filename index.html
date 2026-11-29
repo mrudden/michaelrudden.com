@@ -21,8 +21,71 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1D4ED8" media="(prefers-color-scheme: dark)">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <!--<link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">-->
   <style type="text/css">
+    :root {
+      color-scheme: light;
+      --bg-body: #F9FAFB;
+      --header-from: #2563EB;
+      --header-to: #10B981;
+      --text-heading: #047857;
+      --text-body: #374151;
+      --text-footer: #6B7280;
+      --icon-bg: #1E40AF;
+      --icon-hover-from: #2563EB;
+      --icon-hover-to: #34D399;
+      --icon-active-from: #1E40AF;
+      --icon-active-to: #059669;
+      --link-color: #1E40AF;
+      --link-hover: #34D399;
+      --link-active: #059669;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-body: #111827;
+      --header-from: #1D4ED8;
+      --header-to: #047857;
+      --text-heading: #34D399;
+      --text-body: #D1D5DB;
+      --text-footer: #9CA3AF;
+      --icon-bg: #2563EB;
+      --icon-hover-from: #3B82F6;
+      --icon-hover-to: #10B981;
+      --icon-active-from: #1D4ED8;
+      --icon-active-to: #047857;
+      --link-color: #60A5FA;
+      --link-hover: #34D399;
+      --link-active: #10B981;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg-body: #111827;
+        --header-from: #1D4ED8;
+        --header-to: #047857;
+        --text-heading: #34D399;
+        --text-body: #D1D5DB;
+        --text-footer: #9CA3AF;
+        --icon-bg: #2563EB;
+        --icon-hover-from: #3B82F6;
+        --icon-hover-to: #10B981;
+        --icon-active-from: #1D4ED8;
+        --icon-active-to: #047857;
+        --link-color: #60A5FA;
+        --link-hover: #34D399;
+        --link-active: #10B981;
+      }
+    }
     html {
       /* tailwind built-ins */
       font-family: ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
@@ -33,17 +96,20 @@
       /* tailwind built-ins */
       margin: 0;
       /*bg-gray-50*/
-      background-color: #F9FAFB;
+      background-color: var(--bg-body);
     }
     header {
+      position: relative;
+      box-sizing: border-box;
+      padding: 0 3.25rem;
       /*w-full*/
       width: 100%;
       /*h-24*/
       height: 6rem;
       /*bg-gradient-to-tr from-blue-600 to-green-500*/
       background-image: linear-gradient(to top right,var(--tw-gradient-stops));
-      --tw-gradient-from: #2563eb;
-      --tw-gradient-to: #10b981;
+      --tw-gradient-from: var(--header-from);
+      --tw-gradient-to: var(--header-to);
       --tw-gradient-stops: var(--tw-gradient-from),var(--tw-gradient-to, rgba(37, 99, 235, 0));
       /*flex*/
       display: flex;
@@ -51,6 +117,54 @@
       align-items: center;
       /*justify-center*/
       justify-content: center;
+    }
+    #theme-toggle {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      height: 2.25rem;
+      width: 2.25rem;
+      padding: 0;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease;
+    }
+    #theme-toggle:hover {
+      background-color: rgba(255, 255, 255, 0.28);
+    }
+    #theme-toggle:active {
+      background-color: rgba(255, 255, 255, 0.36);
+    }
+    #theme-toggle:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    #theme-toggle svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    #theme-toggle .icon-sun {
+      display: none;
+    }
+    :root[data-theme="dark"] #theme-toggle .icon-sun {
+      display: block;
+    }
+    :root[data-theme="dark"] #theme-toggle .icon-moon {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #theme-toggle .icon-sun {
+        display: block;
+      }
+      :root:not([data-theme="light"]) #theme-toggle .icon-moon {
+        display: none;
+      }
     }
     h1, h2, h3, h4, h5, h6 {
       /* tailwind built-ins */
@@ -85,7 +199,7 @@
       /*mb-2*/
       margin-bottom: 0.5rem;
       /*text-green-700*/
-      color: #047857;
+      color: var(--text-heading);
       /*text-2xl*/
       font-size: 1.5rem;
       line-height: 2rem;
@@ -94,7 +208,7 @@
       /*mb-4*/
       margin-bottom: 1rem;
       /*mb-1*/
-      color: #374151;
+      color: var(--text-body);
        /*text-lg*/
       font-size: 1.125rem;
       line-height: 1.75rem;
@@ -108,7 +222,7 @@
       /*text-center*/
       text-align: center;
       /*text-gray-500*/
-      color: #6B7280;
+      color: var(--text-footer);
     }
     #social {
       /*w-64*/
@@ -138,7 +252,7 @@
       /*rounded-lg*/
       border-radius: 0.5rem;
       /*bg-blue-800*/
-      background-color: #1E40AF;
+      background-color: var(--icon-bg);
       /*bg-gradient-to-r*/
       background-image: linear-gradient(to right, var(--tw-gradient-stops));
       /*flex*/
@@ -153,8 +267,8 @@
       --tw-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),0 2px 4px -1px rgba(0, 0, 0, 0.06);
       box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);
       /*hover:bg-gradient-to-r hover:from-blue-600 hover:to-green-400*/
-      --tw-gradient-from: #2563eb;
-      --tw-gradient-to: #34d399;
+      --tw-gradient-from: var(--icon-hover-from);
+      --tw-gradient-to: var(--icon-hover-to);
       --tw-gradient-stops: var(--tw-gradient-from),var(--tw-gradient-to, rgba(37, 99, 235, 0));
     }
     .icon-link:active {
@@ -162,8 +276,8 @@
       --tw-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),0 2px 4px -1px rgba(0, 0, 0, 0.06);
       box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);
       /*active:bg-gradient-to-r active:from-blue-800 active:to-green-600*/
-      --tw-gradient-from: #1E40AF;
-      --tw-gradient-to: #059669;
+      --tw-gradient-from: var(--icon-active-from);
+      --tw-gradient-to: var(--icon-active-to);
       --tw-gradient-stops: var(--tw-gradient-from),var(--tw-gradient-to, rgba(37, 99, 235, 0));
     }
     .icon {
@@ -190,20 +304,26 @@
       /*underline*/
       text-decoration: underline;
       /*text-blue-800*/
-      color: #1E40AF; 
+      color: var(--link-color);
     }
     .inline-link:hover {
       /*hover:text-green-400*/
-      color: #34d399;
+      color: var(--link-hover);
     }
     .inline-link:active {
       /*active:text-green-600*/
-      color: #059669;
+      color: var(--link-active);
     }
     @media (min-width: 640px) {
       header {
         /*sm:h-32*/
         height: 8rem;
+      }
+      #theme-toggle {
+        top: 1rem;
+        right: 1rem;
+        height: 2.5rem;
+        width: 2.5rem;
       }
       h1 {
         /*sm:text-4xl*/
@@ -239,61 +359,17 @@
         max-width: 1536px;
       }
     }
-    @media (prefers-color-scheme: dark) {
-      body {
-        /*bg-gray-900*/
-        background-color: #111827;
-      }
-      header {
-        /*from-blue-700 to-green-700*/
-        --tw-gradient-from: #1D4ED8;
-        --tw-gradient-to: #047857;
-      }
-      h2 {
-        /*text-green-400*/
-        color: #34D399;
-      }
-      p {
-        /*text-gray-300*/
-        color: #D1D5DB;
-      }
-      footer {
-        /*text-gray-400*/
-        color: #9CA3AF;
-      }
-      .icon-link {
-        /*bg-blue-600*/
-        background-color: #2563EB;
-      }
-      .icon-link:hover {
-        /*hover:from-blue-500 hover:to-green-500*/
-        --tw-gradient-from: #3B82F6;
-        --tw-gradient-to: #10B981;
-      }
-      .icon-link:active {
-        /*active:from-blue-700 active:to-green-700*/
-        --tw-gradient-from: #1D4ED8;
-        --tw-gradient-to: #047857;
-      }
-      .inline-link {
-        /*text-blue-400*/
-        color: #60A5FA;
-      }
-      .inline-link:hover {
-        /*hover:text-green-400*/
-        color: #34D399;
-      }
-      .inline-link:active {
-        /*active:text-green-500*/
-        color: #10B981;
-      }
-    }
   </style>
+  <noscript><style>#theme-toggle { display: none; }</style></noscript>
 
 </head>
 <body>
   <header>
     <h1>Michael Rudden</h1>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    </button>
   </header>
   <div id="social">
     <div class="icon-grid">
@@ -334,5 +410,44 @@
   <footer>
     © 2019-2026 Michael Rudden
   </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function isDark() {
+        if (root.dataset.theme === 'dark') return true;
+        if (root.dataset.theme === 'light') return false;
+        return media.matches;
+      }
+
+      function syncUI() {
+        var dark = isDark();
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+        toggle.setAttribute('aria-pressed', String(dark));
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.setAttribute('content', dark ? '#1D4ED8' : '#2563EB');
+        });
+      }
+
+      toggle.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        syncUI();
+      });
+
+      if (media.addEventListener) {
+        media.addEventListener('change', syncUI);
+      }
+
+      syncUI();
+    })();
+  </script>
 </body>
 </html>
