@@ -18,7 +18,9 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#2563EB">
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1D4ED8" media="(prefers-color-scheme: dark)">
   <!--<link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">-->
   <style type="text/css">
     html {
@@ -235,6 +237,55 @@
       .container {
         /*container*/
         max-width: 1536px;
+      }
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        /*bg-gray-900*/
+        background-color: #111827;
+      }
+      header {
+        /*from-blue-700 to-green-700*/
+        --tw-gradient-from: #1D4ED8;
+        --tw-gradient-to: #047857;
+      }
+      h2 {
+        /*text-green-400*/
+        color: #34D399;
+      }
+      p {
+        /*text-gray-300*/
+        color: #D1D5DB;
+      }
+      footer {
+        /*text-gray-400*/
+        color: #9CA3AF;
+      }
+      .icon-link {
+        /*bg-blue-600*/
+        background-color: #2563EB;
+      }
+      .icon-link:hover {
+        /*hover:from-blue-500 hover:to-green-500*/
+        --tw-gradient-from: #3B82F6;
+        --tw-gradient-to: #10B981;
+      }
+      .icon-link:active {
+        /*active:from-blue-700 active:to-green-700*/
+        --tw-gradient-from: #1D4ED8;
+        --tw-gradient-to: #047857;
+      }
+      .inline-link {
+        /*text-blue-400*/
+        color: #60A5FA;
+      }
+      .inline-link:hover {
+        /*hover:text-green-400*/
+        color: #34D399;
+      }
+      .inline-link:active {
+        /*active:text-green-500*/
+        color: #10B981;
       }
     }
   </style>
