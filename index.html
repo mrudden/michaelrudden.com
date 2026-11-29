@@ -274,6 +274,10 @@
       box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);
       background-image: linear-gradient(var(--angle, 90deg), var(--icon-active-from), var(--icon-active-to));
     }
+    .icon-link:focus-visible {
+      outline: 2px solid var(--text-heading);
+      outline-offset: 3px;
+    }
     .icon {
       /*w-7*/
       width: 1.75rem;
@@ -307,6 +311,11 @@
     .inline-link:active {
       /*active:text-green-800*/
       color: var(--link-active);
+    }
+    .inline-link:focus-visible {
+      outline: 2px solid var(--text-heading);
+      outline-offset: 2px;
+      border-radius: 0.125rem;
     }
     @media (min-width: 640px) {
       header {
