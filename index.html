@@ -255,8 +255,6 @@
       border-radius: 0.5rem;
       /*bg-blue-800*/
       background-color: var(--icon-bg);
-      /*bg-gradient-to-r*/
-      background-image: linear-gradient(to right, var(--tw-gradient-stops));
       /*flex*/
       display: flex;
       /*items-center*/
@@ -268,19 +266,13 @@
       /*hover:shadow-md*/
       --tw-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),0 2px 4px -1px rgba(0, 0, 0, 0.06);
       box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);
-      /*hover:bg-gradient-to-r hover:from-blue-600 hover:to-green-400*/
-      --tw-gradient-from: var(--icon-hover-from);
-      --tw-gradient-to: var(--icon-hover-to);
-      --tw-gradient-stops: var(--tw-gradient-from),var(--tw-gradient-to, rgba(37, 99, 235, 0));
+      background-image: linear-gradient(var(--angle, 90deg), var(--icon-hover-from), var(--icon-hover-to));
     }
     .icon-link:active {
       /*active:shadow-md*/
       --tw-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),0 2px 4px -1px rgba(0, 0, 0, 0.06);
       box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);
-      /*active:bg-gradient-to-r active:from-blue-800 active:to-green-600*/
-      --tw-gradient-from: var(--icon-active-from);
-      --tw-gradient-to: var(--icon-active-to);
-      --tw-gradient-stops: var(--tw-gradient-from),var(--tw-gradient-to, rgba(37, 99, 235, 0));
+      background-image: linear-gradient(var(--angle, 90deg), var(--icon-active-from), var(--icon-active-to));
     }
     .icon {
       /*w-7*/
@@ -449,6 +441,18 @@
       }
 
       syncUI();
+
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      document.querySelectorAll('.icon-link').forEach(function (link) {
+        link.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse' || reducedMotion.matches) return;
+          var rect = link.getBoundingClientRect();
+          var dx = e.clientX - (rect.left + rect.width / 2);
+          var dy = e.clientY - (rect.top + rect.height / 2);
+          var angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+          link.style.setProperty('--angle', angle.toFixed(1) + 'deg');
+        });
+      });
     })();
   </script>
 </body>
